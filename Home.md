@@ -75,106 +75,82 @@ grant_type: client_credentials
 Obs: O access_token tem duração de 1 hora para expiração, após este período a sua aplicação deve renová-lo.
 
 ## Utilizando recursos da API - Clientes
-Para realizar operações relativas a clientes, é necessário instanciar um novo recurso de clientes. Um exemplo pode ser visto abaixo.
+### GET
+<i>/clientes?page=1 </i> <br />
+- Busca todos os clientes ativos, com páginação.  <br />
+
+<i> /clientes/{ID} </i> <br /> 
+- Busca um cliente com o ID desejado
+### POST
+<i>/clientes</i><br/>
+<br /><b>Campos necessários</b><br/>
 ```
-$recursoCliente = new Resource\Cliente($conexao);
+nome: string
+endereco: string
+bairro: string
+cidade: string
+pais: string
+cep: int
+telefone_principal: int
+email_contato: string
+email_cobranca: string
+cpf_cnpj: string
+estado: string 
 ```
-Utilizando o recurso criado, podemos realizar as seguintes operações:
-Listagem de clientes
+<br /><b>Exemplo: </b><br />
 ```
-$clientes = $recursoCliente->listar();
+nome: 'Cliente Teste'
+endereco:'Rua Teste 402, 1212 B3'
+bairro: 'Teste'
+cidade: 'Porto Alegre'
+pais: 'Brasil'
+cep: '99999999'
+telefone_principal: '51999999999'
+email_contato: 'teste@unipago.com.br'
+email_cobranca: 'teste@unipago.com.br'
+cpf_cnpj: '99999999999'
+estado: 'RS' 
 ```
-Buscar um cliente específico por ID
+### PUT
+<i>/clientes/{ID}</i><br/>
+<br /><b>Campos possíveis</b><br/>
 ```
-$cliente = $recursoCliente->buscar(1000);
+nome: string
+endereco: string
+bairro: string
+cidade: string
+pais: string
+cep: int
+telefone_principal: int
+email_contato: string
+email_cobranca: string
+cpf_cnpj: string
+estado: string 
 ```
-Deletar um cliente por ID
-```
-$resultado = $recursoCliente->deletar(1000);
-```
-Criar um cliente
-Exemplo
-```
-$dados = [
-    'nome' => 'Cliente Teste',
-    'endereco' => 'Rua Teste 402, 1212 B3',
-    'bairro' => 'Teste',
-    'cidade' => 'Porto Alegre',
-    'pais' => 'Brasil',
-    'cep' => '99999999',
-    'telefone_principal' => '51999999999',
-    'email_contato' => 'teste@unipago.com.br',
-    'email_cobranca' => 'teste@unipago.com.br',
-    'cpf_cnpj' => '99999999999',
-    'estado' => 'RS' 
-];
-```
-```
-$cliente = $recursoCliente->criar($dados);
-```
-Alterar um cliente
-```
-$cliente = $recursoCliente->alterar(1000, $dados);
-```
+### DELETE 
+<i>/clientes/{ID}</i><br/>
+- Deleta um cliente pelo ID
+
 ## Utilizando recursos da API - Cobranças
-Para realizar operações relativas a cobranças, é necessário instanciar um novo recurso de cobranças. Um exemplo pode ser visto abaixo.
+### GET
+<i>/cobrancas?page=1 </i> <br />
+- Busca todos os clientes ativos, com páginação.  <br />
+
+<i> /cobrancas/{ID} </i> <br /> 
+- Busca um cliente com o ID desejado
+### POST
+<i>/cobrancas</i><br/>
+<br /><b>Campos necessários</b><br/>
 ```
-$recursoCobranca = new Resource\Cobranca($conexao);
+items: array
+data_vencimento: string
+cliente:int
 ```
-Utilizando o recurso criado, podemos realizar as seguintes operações:
-Listagem de cobranças
+<br/><b>Exemplo:</b><br />
 ```
-$cobrancas = $recursoCobranca->listar();
-```
-Buscar uma cobrança específica
-```
-$cobranca = $recursoCobranca->buscar($id_cobranca);
-```
-Criar uma cobrança
-Exemplo
-```
-$dados = [
-    'items' => [ 
-        '0' => [ 
-            'nome' => Teste,
-            'valor_unitario' => 123.45,
-            'quantidade' => 3
-        ],    
-    ],        
-    'data_vencimento' => '21/11/1986',
-    'cliente' => {{cliente_id}}
-];
-```
-```
-$cobranca = $recursoCobranca->criar($dados);
-```
-## Verificação de erros
-É possível verificar a existência de erros ocorridos após qualquer operação executada utilizando esta biblioteca. Um exemplo pode ser visto abaixo.
-```
-$cliente = $recursoCliente->criar($dados);
-$recursoCliente->getErros();
-```
-Caso tenha ocorrido algum erro, o retorno deverá ser um array como o do exemplo abaixo.
-```
-Array
-(
-    [0] => stdClass Object
-        (
-            [status] => 412
-            [title] => O campo telefone_principal deve ser informado
-            [meta] => stdClass Object
-                (
-                    [type] => telefone_principal
-                )
-        )
-    [1] => stdClass Object
-        (
-            [status] => 412
-            [title] => O CPF/CNPJ informado é inválido
-            [meta] => stdClass Object
-                (
-                    [type] => cpf_cnpj
-                )
-        )
-)
+items[0][nome]:Teste
+items[0][valor_unitario]:123.45
+items[0][quantidade]:3
+data_vencimento:21/11/1986
+cliente:1
 ```
