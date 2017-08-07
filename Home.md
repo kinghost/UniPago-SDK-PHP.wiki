@@ -194,6 +194,59 @@ estado: string
 
 <i> /cobrancas/{ID} </i> <br /> 
 - Busca um cliente com o ID desejado
+
+<i> /cobrancas?filter[Campo_desejado] </i> <br /> 
+- Busca uma cobranca com os filtros desejados
+
+<br /><b>Operadores Possíveis</b><br/>
+```
+- Igualdade(=)
+- Diferença([campo_desejado !]= valor)
+- Maior([campo_desejado >]= valor)
+- Menor([campo_desejado <]= valor)
+- Ou([campo_desejado]= valor,valor1)
+
+```     
+<br /><b>Filtros possíveis</b><br/>
+```     
+id: int,      
+configuracao_boleto: int,
+codigo_externo: int,
+origem: string,
+cliente: int,
+data_emissao: string,
+data_vencimento: string,
+data_pagamento: string,
+emissao_automatica: int,
+situacao: string,
+instrucoes: string,
+data_lembrete: string,
+data_criacao: string,
+data_modificacao: string
+            
+```
+<br /><b>Exemplos</b><br/>
+```
+-- Filtro simples
+/cobrancas?filter[id]=10
+
+-- Filtro composto
+/cobrancas?filter[id]=10&filter[cliente]=123
+
+-- Filtro com OU (,)
+/cobrancas?filter[id]=10,11
+
+-- Filtro Diferença (!)
+/cobrancas?filter[id !]=10
+
+-- Filtro Maior (>)
+/cobrancas/filter[id >]=10
+
+-- Filtro Menor (>)
+/cobrancas/filter[id <]=10
+
+```
+
 ### POST
 <i>/cobrancas</i><br/>
 <br /><b>Campos necessários</b><br/>
