@@ -81,6 +81,62 @@ Obs: O access_token tem duração de 1 hora para expiração, após este períod
 
 <i> /clientes/{ID} </i> <br /> 
 - Busca um cliente com o ID desejado
+
+<i> /clientes?filter[Campo_desejado] </i> <br /> 
+- Busca um cliente com os filtros desejados
+
+<br /><b>Operadores Possíveis</b><br/>
+```
+- Igualdade(=)
+- Diferença([campo_desejado !]= valor)
+- Maior([campo_desejado >]= valor)
+- Menor([campo_desejado <]= valor)
+- Ou([campo_desejado]= valor,valor1)
+
+```     
+<br /><b>Filtros possíveis</b><br/>
+```     
+id: id,
+data_criacao: string,
+data_modificacao: string,
+origem: string,
+codigo_externo: int,
+usuario: int,
+nome: string,
+endereco: string,
+bairro: string,
+cidade: string,
+estado: string,
+pais: string,
+cep: int,
+telefone_principal: string,
+telefone_secundario: string,
+email_contato: string,
+email_cobranca: string,
+cpf_cnpj: string
+            
+```
+<br /><b>Exemplos</b><br/>
+```
+-- Filtro simples
+/clientes?filter[id]=10
+
+-- Filtro composto
+/clientes?filter[id]=10&filter[nome]=Exemplo
+
+-- Filtro com OU (,)
+/clientes?filter[id]=10,11
+
+-- Filtro Diferença (!)
+/clientes?filter[id !]=10
+
+-- Filtro Maior (>)
+/clientes/filter[id >]=10
+
+-- Filtro Menor (>)
+/clientes/filter[id <]=10
+
+```
 ### POST
 <i>/clientes</i><br/>
 <br /><b>Campos necessários</b><br/>
