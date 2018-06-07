@@ -26,17 +26,17 @@ Finalmente, tenha certeza de incluir o autoloader:
 ## Ambiente de Produção
 ### Rotas disponíveis para Clientes
 ```
-GET     http://api.unipago.com.br/clientes
-POST    http://api.unipago.com.br/clientes
-GET     http://api.unipago.com.br/clientes/$id
-PUT     http://api.unipago.com.br/clientes/$id
-DELETE  http://api.unipago.com.br/clientes/$id
+GET     https://api.unipago.com.br/clientes
+POST    https://api.unipago.com.br/clientes
+GET     https://api.unipago.com.br/clientes/$id
+PUT     https://api.unipago.com.br/clientes/$id
+DELETE  https://api.unipago.com.br/clientes/$id
 ```
 ### Rotas disponíveis para Cobranças
 ```
-GET     http://api.unipago.com.br/cobrancas
-GET     http://api.unipago.com.br/cobrancas/$id
-POST    http://api.unipago.com.br/cobrancas
+GET     https://api.unipago.com.br/cobrancas
+GET     https://api.unipago.com.br/cobrancas/$id
+POST    https://api.unipago.com.br/cobrancas
 ```
 OBS: Para todas requisições é necessário o header Authorization com o access_token <br />
 Exemplo: <br />  
@@ -45,17 +45,17 @@ Authorization: Bearer SEU_ACCESS_TOKEN
 ## Ambiente de Sandbox
 ### Rotas disponíveis para Clientes
 ```
-GET     http://api.unipago.com.br/sandbox/clientes
-POST    http://api.unipago.com.br/sandbox/clientes
-GET     http://api.unipago.com.br/sandbox/clientes/$id
-PUT     http://api.unipago.com.br/sandbox/clientes/$id
-DELETE  http://api.unipago.com.br/sandbox/clientes/$id
+GET     https://api.unipago.com.br/sandbox/clientes
+POST    https://api.unipago.com.br/sandbox/clientes
+GET     https://api.unipago.com.br/sandbox/clientes/$id
+PUT     https://api.unipago.com.br/sandbox/clientes/$id
+DELETE  https://api.unipago.com.br/sandbox/clientes/$id
 ```
 ### Rotas disponíveis para Cobranças
 ```
-GET     http://api.unipago.com.br/sandbox/cobrancas
-GET     http://api.unipago.com.br/sandbox/cobrancas/$id
-POST    http://api.unipago.com.br/sandbox/cobrancas
+GET     https://api.unipago.com.br/sandbox/cobrancas
+GET     https://api.unipago.com.br/sandbox/cobrancas/$id
+POST    https://api.unipago.com.br/sandbox/cobrancas
 ```
 OBS: Para todas requisições é necessário o header Authorization com o access_token <br />
 Exemplo: <br />  
@@ -65,7 +65,7 @@ Authorization: Bearer SEU_ACCESS_TOKEN
 
 Utilizamos a tecnologia [OAuth2](https://oauth.net/2/) para autenticação do sistema. 
 Para gerar as chaves de autenticação no sistema você deve acessar o [UniPago](https://unipago.com.br/configuracoes-api/listar).
-A sua aplicação deve enviar a requisição que deseja com um Access Token no Header Authorization, este token deve ser adquirido antes de qualquer requisição à API do UniPago. Para que sua aplicação possa gerar o token, você deve enviar uma requisição POST para a url http://oauth.unipago.com.br/oauth/access_token com os seguintes parâmetros no Body:
+A sua aplicação deve enviar a requisição que deseja com um Access Token no Header Authorization, este token deve ser adquirido antes de qualquer requisição à API do UniPago. Para que sua aplicação possa gerar o token, você deve enviar uma requisição POST para a url https://oauth.unipago.com.br/oauth/access_token com os seguintes parâmetros no Body:
 ```
 client_id: SEU_CLIENT_ID
 client_secret: SEU_CLIENT_SECRET
